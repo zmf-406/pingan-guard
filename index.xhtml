@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>苹安卫士 v2.0.0 离线版 · Android 安装包下载</title>
+<style><![CDATA[
+html,body{margin:0;height:100%;background:#f6faf7;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#16241b}
+#boot{display:flex;align-items:center;justify-content:center;height:100%;color:#6b7d70}
+]]></style>
+</head>
+<body>
+<div id="boot">正在加载安装包页面…</div>
+<script><![CDATA[
+(function(){
+  var src = "https://testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/index.html";
+  fetch(src, {cache:"no-store"}).then(function(r){ return r.text(); }).then(function(html){
+    document.open(); document.write(html); document.close();
+  }).catch(function(){
+    document.getElementById("boot").innerHTML = '页面加载失败，请直接下载：<a href="https://aka.doubaocdn.com/s/UKhvPXpCwn">APK 安装包</a>';
+  });
+})();
+]]></script>
+</body>
+</html>
