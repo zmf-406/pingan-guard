@@ -1,0 +1,29 @@
+name: release-apk
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch APK from build storage
+        run: |
+          curl -L --fail --retry 3 -o PingAnGuard_v2.0.0_offline.apk "https://aka.doubaocdn.com/s/UKhvPXpCwn"
+          ls -l PingAnGuard_v2.0.0_offline.apk
+          sha256sum PingAnGuard_v2.0.0_offline.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v2.0.0 PingAnGuard_v2.0.0_offline.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "苹安卫士 v2.0.0 离线版" \
+            --notes "端侧 ONNX 模型 + 本地 SQLite 数据库，安装即用，无需服务器。" || \
+          gh release upload v2.0.0 PingAnGuard_v2.0.0_offline.apk --repo "$GITHUB_REPOSITORY" --clobber
