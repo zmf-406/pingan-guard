@@ -1,0 +1,24 @@
+name: publish-page-310
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-page-310.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  commit-page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch page from staging
+        run: |
+          curl -L --fail --retry 3 -o download-3.1.0.xhtml "https://aka.doubaocdn.com/s/29eki4urJB"
+          ls -l download-3.1.0.xhtml
+      - name: Commit page
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add download-3.1.0.xhtml
+          git commit -m "docs: add v3.1.0 offline APK download page"
+          git push
