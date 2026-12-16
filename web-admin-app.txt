@@ -1,45 +1,504 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>苹安卫士 · Web 管理后台 v3.0</title>
 <style>
-html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0E3B12;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
-#frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#fff;z-index:2;}
-#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#D7EBD8;font-size:14px;letter-spacing:.5px;z-index:1;text-align:center;padding:20px;}
+  :root{--green:#1B5E20;--green2:#2E7D32;--light:#E8F3E8;--bg:#F3F7F2;--card:#fff;--text:#1D2A20;--sub:#6C7C6F;--line:#E3EAE2;
+        --warn:#E08A00;--danger:#C62828;--ok:#2E7D32;--blue:#1E6FB8;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+  /* ---------- 登录 ---------- */
+  #login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0E3B12,#1B5E20 55%,#3B8B3F);z-index:50}
+  .login-box{width:400px;background:#fff;border-radius:18px;padding:38px 36px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+  .login-box h1{font-size:24px;color:var(--green);margin-bottom:6px}
+  .login-box p{color:var(--sub);font-size:13px;margin-bottom:26px}
+  .login-box input{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:14px;margin-bottom:14px;outline:none}
+  .login-box input:focus{border-color:var(--green2)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:9px;padding:9px 16px;font-size:13px;cursor:pointer;background:var(--green);color:#fff;font-family:inherit}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:#fff;color:var(--green);border:1px solid var(--green2)}
+  .btn.small{padding:5px 11px;font-size:12px;border-radius:7px}
+  .btn.warn{background:var(--warn)} .btn.danger{background:var(--danger)} .btn.blue{background:var(--blue)}
+  .btn.block{width:100%;height:46px;font-size:15px;font-weight:bold}
+  .login-err{color:var(--danger);font-size:12px;min-height:18px;margin-bottom:8px}
+  /* ---------- 布局 ---------- */
+  #app{display:none;min-height:100vh}
+  aside{position:fixed;left:0;top:0;bottom:0;width:210px;background:linear-gradient(180deg,#0E3B12,#1B5E20);color:#fff;padding:22px 14px;display:flex;flex-direction:column}
+  aside .logo{font-size:19px;font-weight:bold;padding:0 10px 4px}
+  aside .sub{font-size:11px;color:#A5D6A7;padding:0 10px 22px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:14px}
+  aside a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:9px;color:#D7EAD8;text-decoration:none;font-size:13.5px;margin-bottom:4px;cursor:pointer}
+  aside a.on,aside a:hover{background:rgba(255,255,255,.14);color:#fff}
+  aside a .ic{width:18px;text-align:center}
+  aside .foot{margin-top:auto;font-size:11px;color:#9CC79E;padding:0 10px}
+  main{margin-left:210px;padding:20px 26px 40px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  header h2{font-size:20px}
+  header .who{font-size:12.5px;color:var(--sub);display:flex;align-items:center;gap:10px}
+  .role-tag{background:var(--light);color:var(--green);padding:3px 9px;border-radius:20px;font-size:11.5px}
+  .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+  .stat{background:var(--card);border-radius:14px;padding:16px 16px 14px;border:1px solid var(--line)}
+  .stat .k{font-size:12px;color:var(--sub)}
+  .stat .v{font-size:26px;font-weight:bold;color:var(--green);margin-top:6px}
+  .stat .v small{font-size:12px;font-weight:normal;color:var(--sub);margin-left:3px}
+  .grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-bottom:14px}
+  .grid2.eq{grid-template-columns:1fr 1fr}
+  .panel{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:16px 18px}
+  .panel h3{font-size:14.5px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+  .panel h3 span.more{font-size:11.5px;color:var(--sub);font-weight:normal}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;color:var(--sub);font-weight:normal;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:8px 6px;border-bottom:1px solid #F0F4EF;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  .chip{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;background:var(--light);color:var(--green)}
+  .chip.warn{background:#FFF3DC;color:#9A5B00}.chip.danger{background:#FDE3E3;color:var(--danger)}.chip.blue{background:#E3F0FA;color:var(--blue)}.chip.gray{background:#EEF1ED;color:var(--sub)}
+  .empty{color:var(--sub);font-size:12.5px;padding:18px 0;text-align:center}
+  .scroll{max-height:360px;overflow:auto}
+  input,select,textarea{font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:none;background:#fff;color:var(--text)}
+  input:focus,select:focus,textarea:focus{border-color:var(--green2)}
+  label.f{display:block;font-size:12px;color:var(--sub);margin:8px 0 4px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .modal-mask{position:fixed;inset:0;background:rgba(10,25,12,.45);display:none;align-items:center;justify-content:center;z-index:40}
+  .modal{background:#fff;border-radius:16px;padding:22px 24px;width:520px;max-height:86vh;overflow:auto}
+  .modal h3{margin-bottom:10px}
+  .msg{border-radius:10px;padding:9px 12px;margin-bottom:8px;font-size:12.5px;line-height:1.55;max-width:88%}
+  .msg.farmer{background:var(--light);color:#173B1A}.msg.expert{background:#E3F0FA;color:#123E63;margin-left:auto}
+  .thumb{width:74px;height:74px;object-fit:cover;border-radius:9px;border:1px solid var(--line);margin-right:6px;background:#EEF3ED}
+  .heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .heat .cell{border-radius:12px;padding:12px;color:#fff;cursor:pointer;min-height:92px}
+  .heat .cell .n{font-size:13px;font-weight:bold}.heat .cell .d{font-size:11px;opacity:.92;margin-top:5px;line-height:1.5}
+  .bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:12px}
+  .bar-row .nm{width:104px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-bg{flex:1;height:8px;background:#EEF3ED;border-radius:6px;overflow:hidden}
+  .bar-bg i{display:block;height:100%;background:linear-gradient(90deg,#66BB6A,#1B5E20);border-radius:6px}
+  .note{font-size:11.5px;color:var(--sub);line-height:1.7}
+  .kv{display:flex;gap:8px;font-size:12.5px;margin-bottom:6px}.kv b{color:var(--sub);font-weight:normal;min-width:74px}
+  .tabs{display:flex;gap:8px;margin-bottom:12px}
+  .tabs span{padding:6px 13px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:12.5px;cursor:pointer}
+  .tabs span.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .toast{position:fixed;right:22px;bottom:22px;background:#173B1A;color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;z-index:99;pointer-events:none}
+  .toast.show{opacity:1}
+  @media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.grid2,.grid2.eq{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div id="load">正在加载 Web 管理后台…</div>
-<iframe id="frame" title="苹安卫士 Web 管理后台"></iframe>
+
+<div id="login">
+  <div class="login-box">
+    <h1>苹安卫士 · 管理后台</h1>
+    <p>苹果树健康检测系统 v3.0 · 管理员 / 专家 / 合作社登录</p>
+    <input id="lPhone" placeholder="手机号" value="13800000001"/>
+    <input id="lPwd" type="password" placeholder="密码" value="123456"/>
+    <input id="lServer" placeholder="后端地址，如 http://127.0.0.1:8000" value="http://127.0.0.1:8000"/>
+    <div class="login-err" id="lErr"></div>
+    <button class="btn block" onclick="doLogin()">登 录</button>
+    <p style="margin-top:16px;font-size:11.5px;line-height:1.7">后端地址：在本机打开保持 <b>http://127.0.0.1:8000</b>；在手机/其他电脑打开请填运行后端那台电脑的局域网地址（如 http://192.168.1.5:8000），并确保 FastAPI 已启动、8000 端口已放行。</p>
+    <p style="margin-top:8px;font-size:11.5px;line-height:1.7">演示账号：管理员 13800000001 / 专家 13800000002 / 果农 13800000003，密码均为 123456（果农账号登录后仅可查看本人范围的看板）。</p>
+  </div>
+</div>
+
+<div id="app">
+  <aside>
+    <div class="logo">🍎 苹安卫士</div>
+    <div class="sub">Web 管理后台 · v3.0</div>
+    <a data-page="dash" class="on"><span class="ic">📊</span>数据大屏</a>
+    <a data-page="plots"><span class="ic">🗺️</span>园区 / 地块</a>
+    <a data-page="devices"><span class="ic">📡</span>设备管理</a>
+    <a data-page="cases"><span class="ic">👨‍🌾</span>问诊复核</a>
+    <a data-page="models"><span class="ic">🧠</span>模型版本</a>
+    <a data-page="samples"><span class="ic">♻️</span>样本池</a>
+    <a data-page="open"><span class="ic">🔌</span>开放 API</a>
+    <a data-page="users"><span class="ic">👥</span>用户管理</a>
+    <div class="foot">FastAPI · MySQL · ONNX Runtime<br/>数据实时来自本机后端</div>
+  </aside>
+  <main>
+    <header>
+      <h2 id="pgTitle">数据大屏</h2>
+      <div class="who"><span class="role-tag" id="roleTag"></span><span id="whoName"></span>
+        <button class="btn ghost small" onclick="logout()">退出</button></div>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="modal-mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
 <script type="text/javascript">
 //<![CDATA[
-(function(){
-  try{
-    var q = new URLSearchParams(location.search).get('api');
-    if(q){
-      var v = String(q).trim().replace(/\/+$/, '');
-      if(v) localStorage.setItem('pg_api', v);
-    }
-  }catch(e){}
-  var f = document.getElementById('frame');
-  var l = document.getElementById('load');
-  fetch('web-admin-app.txt', {cache: 'no-store'}).then(function(r){
-    if(!r.ok) throw new Error('HTTP ' + r.status);
-    return r.text();
-  }).then(function(html){
-    var blob = new Blob([html], {type: 'text/html;charset=utf-8'});
-    var u = URL.createObjectURL(blob);
-    f.onload = function(){
-      if(l && l.parentNode) l.parentNode.removeChild(l);
-    };
-    f.src = u;
-  }).catch(function(e){
-    if(l) l.textContent = '加载后台失败：' + e.message + '，请刷新重试';
-  });
+
+// 后端地址：支持 ?api=http://x.x.x.x:8000 指定，或登录页填写；本机同源部署时留空走相对路径
+let API_BASE = (() => {
+  const norm = u => String(u || '').trim().replace(/\/+$/, '');
+  const q = new URLSearchParams(location.search).get('api');
+  if (q) { const v = norm(q); localStorage.setItem('pg_api', v); return v; }
+  const saved = norm(localStorage.getItem('pg_api'));
+  if (saved) return saved;
+  if (location.protocol.startsWith('http') && (location.hostname === '127.0.0.1' || location.hostname === 'localhost') && location.port === '8000') return '';
+  return 'http://127.0.0.1:8000';
 })();
+const apiURL = p => API_BASE + p;
+const assetURL = u => { if(!u) return ''; const s=String(u); return /^https?:\/\//.test(s) ? s.replace(/^https?:\/\/[^/]+/, API_BASE) : (s.startsWith('/') ? API_BASE + s : s); };
+const S = { token: localStorage.getItem('pg_token') || '', user: JSON.parse(localStorage.getItem('pg_user') || 'null'), page: 'dash', diseases: [], plots: [] };
+const $ = s => document.querySelector(s);
+if (API_BASE) $('#lServer').value = API_BASE;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (d, n=16) => d ? String(d).replace('T',' ').slice(0, n) : '—';
+const LEVEL = { info:['提示','gray'], warn:['预警','warn'], danger:['严重','danger'] };
+const TYPECN = { device:'设备异常', env:'环境风险', disease:'病害风险' };
+const ST_CN = { open:['待接诊','warn'], replied:['已回复','blue'], closed:['已结案','gray'] };
+const ROLE_CN = { farmer:'果农', expert:'专家', admin:'管理员/合作社' };
+
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+async function api(path, opts={}){
+  const headers = Object.assign({'Authorization':'Bearer '+S.token}, opts.headers||{});
+  if(opts.body && !(opts.body instanceof FormData)) { headers['Content-Type']='application/json'; opts.body = JSON.stringify(opts.body); }
+  const r = await fetch(apiURL('/api/v1'+path), Object.assign({}, opts, {headers}));
+  const j = await r.json().catch(()=>({message:'响应解析失败'}));
+  if(r.status===401){ logout(); throw new Error(j.message||'请重新登录'); }
+  if(r.status>=400 || j.code!==0) throw new Error(j.message||('HTTP '+r.status));
+  return j.data;
+}
+window.doLogin = async function(){
+  const phone=$('#lPhone').value.trim(), password=$('#lPwd').value.trim();
+  let srv = $('#lServer').value.trim().replace(/\/+$/, '');
+  if (srv && !/^https?:\/\//i.test(srv)) srv = 'http://' + srv;
+  API_BASE = srv; localStorage.setItem('pg_api', srv);
+  try{
+    const r = await fetch(apiURL('/api/v1/auth/login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,password})});
+    const j = await r.json();
+    if(j.code!==0) throw new Error(j.message);
+    S.token=j.data.token; S.user=j.data.user;
+    localStorage.setItem('pg_token',S.token); localStorage.setItem('pg_user',JSON.stringify(S.user));
+    boot();
+  }catch(e){ $('#lErr').textContent = e.message || '登录失败'; }
+};
+window.logout = function(){ localStorage.removeItem('pg_token'); localStorage.removeItem('pg_user'); S.token=''; S.user=null; $('#app').style.display='none'; $('#login').style.display='flex'; };
+$('#lPwd').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+document.querySelectorAll('aside a').forEach(a => a.onclick = () => { document.querySelectorAll('aside a').forEach(x=>x.classList.remove('on')); a.classList.add('on'); S.page = a.dataset.page; renderPage(); });
+
+const TITLES = { dash:'数据大屏', plots:'园区 / 地块管理', devices:'设备管理', cases:'专家问诊与复核', models:'模型版本管理', samples:'模型反馈样本池', open:'开放 API', users:'用户管理' };
+function renderPage(){ $('#pgTitle').textContent = TITLES[S.page]; const v=$('#view'); v.innerHTML='<div class="empty">加载中…</div>';
+  ({dash:pageDash, plots:pagePlots, devices:pageDevices, cases:pageCases, models:pageModels, samples:pageSamples, open:pageOpen, users:pageUsers})[S.page]().catch(e=>{ v.innerHTML='<div class="empty">'+esc(e.message)+'</div>'; }); }
+
+function boot(){
+  $('#login').style.display='none'; $('#app').style.display='block';
+  $('#whoName').textContent = S.user.nickname + ' · ' + (S.user.org || '');
+  $('#roleTag').textContent = ROLE_CN[S.user.role] || S.user.role;
+  api('/diseases').then(d => S.diseases = d).catch(()=>{});
+  if(!['admin','expert'].includes(S.user.role)){ document.querySelector('aside a[data-page="users"]').style.display='none'; }
+  renderPage();
+}
+
+/* ---------------- 通用图表（纯 SVG，无外部依赖） ---------------- */
+function lineChart(dates, series, totals){
+  const W=640,H=220,pl=34,pr=12,pt=14,pb=26, iw=W-pl-pr, ih=H-pt-pb;
+  const max = Math.max(1, ...totals, ...series.flatMap(s=>s.data));
+  const colors=['#1B5E20','#1E6FB8','#E08A00','#C62828','#6A1B9A'];
+  const x = i => pl + (dates.length<=1?0:iw*i/(dates.length-1));
+  const y = v => pt + ih - ih*v/max;
+  let g='';
+  for(let k=0;k<=4;k++){ const gy=pt+ih*k/4; g+=`<line x1="${pl}" y1="${gy}" x2="${W-pr}" y2="${gy}" stroke="#EDF2EC"/><text x="${pl-6}" y="${gy+3.5}" font-size="9.5" fill="#8A9A8D" text-anchor="end">${Math.round(max*(4-k)/4)}</text>`; }
+  dates.forEach((d,i)=>{ if(i%Math.ceil(dates.length/7)===0) g+=`<text x="${x(i)}" y="${H-8}" font-size="9.5" fill="#8A9A8D" text-anchor="middle">${d.slice(5)}</text>`; });
+  series.slice(0,5).forEach((s,si)=>{
+    const pts=s.data.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+    g+=`<polyline points="${pts}" fill="none" stroke="${colors[si%5]}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    s.data.forEach((v,i)=>{ if(v>0) g+=`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${colors[si%5]}"/>`; });
+  });
+  const tt = totals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="2.2" fill="#1D2A20"/>`).join('');
+  let legend='<div class="row" style="font-size:11.5px;color:var(--sub);margin-top:6px">';
+  series.slice(0,5).forEach((s,si)=>{ legend+=`<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${colors[si%5]};margin-right:4px"></i>${esc(s.name)}</span>`; });
+  legend += '<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#1D2A20;margin-right:4px"></i>全部识别</span></div>';
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}${tt}</svg>${legend}`;
+}
+function donut(rate){
+  const r=54,c=2*Math.PI*r, off=c*(1-rate);
+  return `<div style="display:flex;align-items:center;gap:18px">
+    <svg width="140" height="140" viewBox="0 0 140 140">
+      <circle cx="70" cy="70" r="${r}" fill="none" stroke="#EDF2EC" stroke-width="14"/>
+      <circle cx="70" cy="70" r="${r}" fill="none" stroke="${rate>=0.8?'#2E7D32':rate>=0.5?'#E08A00':'#C62828'}" stroke-width="14" stroke-linecap="round"
+        stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 70 70)"/>
+      <text x="70" y="76" text-anchor="middle" font-size="24" font-weight="bold" fill="#1B5E20">${Math.round(rate*100)}%</text>
+    </svg>
+    <div class="note">在线率 = 最近 30 分钟内有心跳的设备 / 设备总数<br>离线 / 故障设备会触发设备异常预警</div>
+  </div>`;
+}
+function riskColor(score){ if(score>=70) return 'linear-gradient(135deg,#D32F2F,#7F1414)'; if(score>=45) return 'linear-gradient(135deg,#F2A33B,#B26A00)'; if(score>0) return 'linear-gradient(135deg,#7CB342,#33691E)'; return 'linear-gradient(135deg,#66BB6A,#1B5E20)'; }
+
+/* ---------------- 数据大屏 ---------------- */
+async function pageDash(){
+  const [ov, trend, heat, rate, alerts, dist] = await Promise.all([
+    api('/dashboard/overview'), api('/dashboard/trend?days=14'), api('/dashboard/heatmap'),
+    api('/dashboard/device_rate'), api('/alerts?limit=8'), api('/dashboard/overview')]);
+  S.heat = heat;
+  let html = `<div class="cards">
+    <div class="stat"><div class="k">园区地块</div><div class="v">${ov.plots}<small>块 · ${ov.area_mu.toFixed(1)} 亩</small></div></div>
+    <div class="stat"><div class="k">设备在线率</div><div class="v">${Math.round(ov.device_online_rate*100)}<small>% · ${ov.devices_online}/${ov.devices} 台</small></div></div>
+    <div class="stat"><div class="k">近 7 日识别</div><div class="v">${ov.diagnoses_7d}<small>次</small></div></div>
+    <div class="stat"><div class="k">未读预警</div><div class="v" style="color:${ov.unread_alerts?'#C62828':'#1B5E20'}">${ov.unread_alerts}<small>条</small></div></div>
+    <div class="stat"><div class="k">待复核样本</div><div class="v">${ov.pending_feedback}<small>待处理 · 待接诊 ${ov.open_cases}</small></div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>病害发生趋势（近 14 天）<span class="more">点击识别自动累计 · 按病种折线</span></h3>${lineChart(trend.dates, trend.series, trend.totals)}</div>
+    <div class="panel"><h3>设备在线率</h3>${donut(ov.device_online_rate)}
+      <div class="row" style="margin-top:10px"><button class="btn small" onclick="evalAlerts()">立即巡检（设备+环境规则）</button></div>
+      <div class="note" style="margin-top:8px">巡检规则：设备离线/低电量/故障；连续 2～3 天高湿+18～26℃+降雨 → 褐斑病/斑点落叶病；昼夜温差≥10℃+湿度 50～75%+风速&lt;2.5m/s → 白粉病；周边锈病病源+降雨/大风 → 锈病。</div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>区域热力图（地块综合风险分）<span class="more">环境风险 + 近 14 天识别结果</span></h3>
+      <div class="heat">${heat.map(h=>`<div class="cell" style="background:${riskColor(h.risk_score)}" onclick="showPlot(${h.plot_id})">
+        <div class="n">${esc(h.name)} <span style="font-weight:normal;opacity:.85">· ${h.risk_score} 分</span></div>
+        <div class="d">${esc(h.owner_name)} · ${esc(h.crop_stage)} · ${h.area_mu} 亩<br>主要风险：${esc(h.top_risk)}</div></div>`).join('') || '<div class="empty">暂无地块</div>'}
+      </div>
+      <div class="row" style="margin-top:10px;font-size:11.5px;color:var(--sub)">
+        <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#2E7D32;margin-right:4px"></i>低风险</span>
+        <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#B26A00;margin-right:4px"></i>中风险 45–69</span>
+        <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#B71C1C;margin-right:4px"></i>高风险 ≥70</span></div>
+    </div>
+    <div class="panel"><h3>病害分布</h3>
+      ${(ov.disease_distribution||[]).map(d=>{const m=Math.max(1,...ov.disease_distribution.map(x=>x.n));return `<div class="bar-row"><span class="nm">${esc(d.disease_name)}</span><div class="bar-bg"><i style="width:${Math.round(d.n/m*100)}%"></i></div><b>${d.n}</b></div>`}).join('') || '<div class="empty">暂无识别记录</div>'}
+      <h3 style="margin-top:14px">最新预警</h3>
+      <div class="scroll" style="max-height:190px">${alerts.map(a=>`<div class="kv" style="margin-bottom:8px"><span class="chip ${LEVEL[a.level][1]}">${LEVEL[a.level][0]}</span><div><b style="min-width:auto">${esc(a.title)}</b><div class="note">${esc(String(a.content).slice(0,60))}… · ${fmt(a.created_at)}</div></div></div>`).join('') || '<div class="empty">暂无预警</div>'}</div>
+    </div>
+  </div>`;
+  $('#view').innerHTML = html;
+}
+window.evalAlerts = async function(){ try{ const r = await api('/alerts/evaluate',{method:'POST'}); toast('巡检完成，新增预警 '+r.new_alerts+' 条'); pageDash(); }catch(e){ toast(e.message); } };
+
+/* ---------------- 地块 ---------------- */
+async function pagePlots(){
+  const plots = await api('/plots'); S.plots = plots;
+  $('#view').innerHTML = `<div class="panel"><h3>园区地块（${plots.length}）<span class="more">点击行查看环境曲线与设备</span></h3>
+  <table><thead><tr><th>地块</th><th>归属</th><th>品种</th><th>生育期</th><th>面积(亩)</th><th>设备</th><th>识别次数</th><th>操作</th></tr></thead><tbody>
+  ${plots.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.owner_name)}</td><td>${esc(p.variety)||'—'}</td><td><span class="chip">${esc(p.crop_stage)}</span></td>
+    <td>${p.area_mu}</td><td>${p.device_count}</td><td>${p.diag_count}</td>
+    <td><button class="btn small ghost" onclick="showPlot(${p.id})">详情</button></td></tr>`).join('') || '<tr><td colspan="8" class="empty">暂无地块</td></tr>'}
+  </tbody></table></div>`;
+}
+window.showPlot = async function(id){
+  try{
+    const p = await api('/plots/'+id); const env = await api(`/plots/${id}/env?hours=72`);
+    const pts = env.points; const W=560,H=150,pl=30,pr=8,pt=8,pb=20;
+    let chart='<div class="empty">暂无环境数据</div>';
+    if(pts.length){
+      const temps=pts.map(x=>x.temp), hums=pts.map(x=>x.humidity);
+      const maxT=Math.max(30,...temps.map(v=>v+2)), maxH=100;
+      const x=i=>pl+(W-pl-pr)*i/Math.max(1,pts.length-1);
+      const yT=v=>pt+(H-pt-pb)*(1-v/maxT), yH=v=>pt+(H-pt-pb)*(1-v/maxH);
+      chart=`<svg viewBox="0 0 ${W} ${H}" style="width:100%">
+        <line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" stroke="#DDE6DB"/>
+        <polyline points="${pts.map((q,i)=>x(i)+','+yT(q.temp)).join(' ')}" fill="none" stroke="#E08A00" stroke-width="2"/>
+        <polyline points="${pts.map((q,i)=>x(i)+','+yH(q.humidity)).join(' ')}" fill="none" stroke="#1E6FB8" stroke-width="2"/>
+        <text x="${pl}" y="${pt+8}" font-size="10" fill="#E08A00">气温(℃) 最高刻度 ${maxT.toFixed(0)}</text>
+        <text x="${pl}" y="${pt+22}" font-size="10" fill="#1E6FB8">湿度(%) 0–100</text>
+        <text x="${pl}" y="${H-5}" font-size="9.5" fill="#8A9A8D">${fmt(pts[0].recorded_at)}</text>
+        <text x="${W-pr}" y="${H-5}" font-size="9.5" fill="#8A9A8D" text-anchor="end">${fmt(pts[pts.length-1].recorded_at)}</text></svg>`;
+    }
+    openModal(`<h3>${esc(p.name)}</h3>
+      <div class="kv"><b>归属</b>${esc(p.owner_name)} · ${esc(p.variety)||'未填品种'}</div>
+      <div class="kv"><b>生育期</b>${esc(p.crop_stage)} · ${p.area_mu} 亩 · 中心点 ${Number(p.center_lng).toFixed(4)}, ${Number(p.center_lat).toFixed(4)}</div>
+      <h3 style="margin-top:14px">近 72 小时环境曲线</h3>${chart}
+      <h3 style="margin-top:14px">环境风险规则评估</h3>
+      ${(p.env_risks||[]).map(r=>`<div class="kv"><span class="chip ${LEVEL[r.level][1]}">${r.env_score}分</span><div><b style="min-width:auto">${esc(r.name)}</b><div class="note">${esc(r.reason)}</div></div></div>`).join('') || '<div class="note">当前无环境风险触发</div>'}
+      <h3 style="margin-top:14px">绑定设备（${p.devices.length}）</h3>
+      ${p.devices.map(d=>`<div class="kv"><b>${esc(d.device_no)}</b>${esc(d.name)} · ${d.type} · <span class="chip ${d.effective_status==='online'?'':'gray'}">${d.effective_status}</span> · 电量 ${d.battery}%</div>`).join('') || '<div class="note">未绑定设备</div>'}
+      <div class="row" style="margin-top:14px"><button class="btn small ghost" onclick="closeModal()">关闭</button></div>`);
+  }catch(e){ toast(e.message); }
+};
+
+/* ---------------- 设备 ---------------- */
+async function pageDevices(){
+  const d = await api('/devices'); const plots = await api('/plots');
+  S.plots = plots;
+  const canEdit = ['admin','expert'].includes(S.user.role);
+  $('#view').innerHTML = `<div class="panel"><h3>设备清单（${d.online}/${d.total} 在线）${canEdit?'<button class="btn small" onclick="addDeviceForm()">+ 新增设备</button>':''}</h3>
+  <table><thead><tr><th>编号</th><th>名称</th><th>类型</th><th>绑定地块</th><th>状态</th><th>电量</th><th>固件</th><th>最近心跳</th>${canEdit?'<th>操作</th>':''}</tr></thead><tbody>
+  ${d.items.map(x=>{const st=x.effective_status; const cls=st==='online'?'':(st==='fault'?'danger':'warn');
+    return `<tr><td><b>${esc(x.device_no)}</b></td><td>${esc(x.name)}</td><td>${({env:'气象站',camera:'摄像头',trap:'杀虫灯',soil:'土壤传感'})[x.type]||x.type}</td>
+    <td>${esc(x.plot_name||'未绑定')}</td><td><span class="chip ${cls}">${({online:'在线',offline:'离线',fault:'故障'})[st]}</span></td>
+    <td>${x.battery}%</td><td>${esc(x.firmware)}</td><td>${fmt(x.last_seen)}</td>
+    ${canEdit?`<td><button class="btn small ghost" onclick="hb(${x.id})">模拟心跳</button> <button class="btn small ghost" onclick="toggleFault(${x.id},'${x.status}')">${x.status==='fault'?'恢复':'报故障'}</button></td>`:''}</tr>`}).join('')}
+  </tbody></table></div>`;
+}
+window.hb = async function(id){ try{ await api(`/devices/${id}/heartbeat`,{method:'POST',body:{status:'online',battery:88}}); toast('已上报心跳'); pageDevices(); }catch(e){ toast(e.message); } };
+window.toggleFault = async function(id, cur){ try{ await api(`/devices/${id}`,{method:'PUT',body:{status: cur==='fault'?'online':'fault'}}); toast('状态已更新，可点击数据大屏“立即巡检”生成设备预警'); pageDevices(); }catch(e){ toast(e.message); } };
+window.addDeviceForm = function(){
+  openModal(`<h3>新增设备</h3>
+    <label class="f">设备编号</label><input id="dNo" placeholder="如 ENV-005" style="width:100%">
+    <label class="f">设备名称</label><input id="dName" placeholder="东区 2 号气象站" style="width:100%">
+    <label class="f">类型</label><select id="dType" style="width:100%"><option value="env">env 气象站</option><option value="camera">camera 摄像头</option><option value="trap">trap 杀虫灯</option><option value="soil">soil 土壤传感</option></select>
+    <label class="f">绑定地块</label><select id="dPlot" style="width:100%"><option value="0">不绑定</option>${S.plots.map(p=>`<option value="${p.id}">${esc(p.name)}（${esc(p.owner_name)}）</option>`).join('')}</select>
+    <label class="f">电量 %</label><input id="dBat" type="number" value="100" style="width:100%">
+    <div class="row" style="margin-top:14px"><button class="btn" onclick="submitDevice()">保存</button><button class="btn ghost" onclick="closeModal()">取消</button></div>`);
+};
+window.submitDevice = async function(){
+  try{
+    await api('/devices',{method:'POST',body:{device_no:$('#dNo').value.trim(), name:$('#dName').value.trim(), type:$('#dType').value,
+      plot_id: parseInt($('#dPlot').value)||null, battery: parseInt($('#dBat').value)||100}});
+    closeModal(); toast('设备已新增'); pageDevices();
+  }catch(e){ toast(e.message); }
+};
+
+/* ---------------- 问诊复核 ---------------- */
+async function pageCases(){
+  const tab = window._caseTab || 'open';
+  const rows = await api('/cases' + (tab==='library' ? '?library=1' : ('?status='+tab)));
+  $('#view').innerHTML = `<div class="tabs">
+      <span class="${tab==='open'?'on':''}" onclick="_caseTab='open';pageCases()">待接诊</span>
+      <span class="${tab==='replied'?'on':''}" onclick="_caseTab='replied';pageCases()">已回复</span>
+      <span class="${tab==='closed'?'on':''}" onclick="_caseTab='closed';pageCases()">已结案</span>
+      <span class="${tab==='library'?'on':''}" onclick="_caseTab='library';pageCases()">历史案例库</span></div>
+    <div class="panel"><h3>问诊列表（${rows.length}）<span class="more">果农图文提问 → 专家复核识别结果 → 回复防治方案，回复后自动进入公开案例库</span></h3>
+    <table><thead><tr><th>#</th><th>标题</th><th>果农</th><th>状态</th><th>接诊专家</th><th>消息</th><th>时间</th><th>操作</th></tr></thead><tbody>
+    ${rows.map(c=>`<tr><td>${c.id}</td><td><b>${esc(c.title)}</b></td><td>${esc(c.user_name)}</td>
+      <td><span class="chip ${ST_CN[c.status][1]}">${ST_CN[c.status][0]}</span></td><td>${esc(c.expert_name||'—')}</td>
+      <td>${c.message_count}</td><td>${fmt(c.created_at)}</td><td><button class="btn small ghost" onclick="showCase(${c.id})">查看 / 复核</button></td></tr>`).join('') || '<tr><td colspan="8" class="empty">暂无问诊</td></tr>'}
+    </tbody></table></div>`;
+}
+window.showCase = async function(id){
+  try{
+    const c = await api('/cases/'+id);
+    const isExpert = ['admin','expert'].includes(S.user.role);
+    const dx = c.diagnosis;
+    openModal(`<h3>问诊 #${c.id} · ${esc(c.title)}</h3>
+      <div class="kv"><b>果农</b>${esc(c.user_name)}（${esc(c.user_phone)}）· ${fmt(c.created_at)}</div>
+      <div class="kv"><b>描述</b>${esc(c.description||'—')}</div>
+      ${c.image_url?`<img class="thumb" src="${assetURL(c.image_url)}" onclick="window.open('${assetURL(c.image_url)}')">`:''}
+      ${dx?`<div class="panel" style="margin-top:10px;background:#F7FAF6">
+        <div class="kv"><b>识别结果</b><b style="color:var(--green)">${esc(dx.disease_name)}</b> · 置信度 ${(dx.confidence*100).toFixed(1)}% · ${esc(dx.grade)} · 病斑占比 ${(dx.lesion_ratio*100).toFixed(1)}%</div>
+        <div class="kv"><b>复核状态</b><span class="chip ${dx.review_status==='corrected'?'warn':dx.review_status==='confirmed'?'':'gray'}">${({none:'未复核',pending:'待复核',confirmed:'已确认',corrected:'已纠正'})[dx.review_status]}</span>${dx.corrected_name?' → '+esc(dx.corrected_name):''}</div>
+        ${dx.image_url?`<img class="thumb" src="${assetURL(dx.image_url)}">`:''}
+      </div>`:''}
+      <h3 style="margin-top:14px">图文沟通记录</h3>
+      ${c.messages.map(m=>`<div class="msg ${m.role}">${m.image_url?`<img class="thumb" src="${assetURL(m.image_url)}">`:''}${esc(m.content)}<div style="font-size:10.5px;opacity:.65;margin-top:3px">${({farmer:'果农',expert:'专家'})[m.role]||m.role} · ${fmt(m.created_at)}</div></div>`).join('')}
+      ${isExpert?`
+      <h3 style="margin-top:14px">专家复核 / 回复</h3>
+      <label class="f">复核结论（选择纠正病名则同步更新识别记录并进入反馈闭环）</label>
+      <select id="cCorrect" style="width:100%"><option value="">不纠正（维持原识别结果）</option>
+        ${S.diseases.map(d=>`<option value="${d.disease_key}">纠正为：${esc(d.name)}</option>`).join('')}</select>
+      <label class="f">回复内容（防治方案）</label>
+      <textarea id="cReply" rows="3" style="width:100%" placeholder="给出防治建议与安全间隔期提示…"></textarea>
+      <div class="row" style="margin-top:12px"><button class="btn" onclick="submitReply(${c.id})">提交回复</button>
+        <button class="btn ghost" onclick="closeModal()">关闭</button></div>`:
+      `<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="closeModal()">关闭</button></div>`}`);
+  }catch(e){ toast(e.message); }
+};
+window.submitReply = async function(id){
+  try{
+    await api(`/cases/${id}/reply`,{method:'POST',body:{reply:$('#cReply').value.trim(), corrected_key:$('#cCorrect').value}});
+    closeModal(); toast('回复已提交，案例进入案例库'); pageCases();
+  }catch(e){ toast(e.message); }
+};
+
+/* ---------------- 模型版本 ---------------- */
+async function pageModels(){
+  const m = await api('/models'); const rt = m.runtime;
+  $('#view').innerHTML = `<div class="grid2"><div class="panel"><h3>当前运行模型（实时自检）</h3>
+      <div class="kv"><b>版本</b>${esc(rt.version)}</div><div class="kv"><b>结构</b>${esc(rt.arch)} · 输入 ${rt.input}×${rt.input}</div>
+      <div class="kv"><b>推理后端</b>${rt.ok?esc(rt.backend)+'（CPU）':'未加载：'+esc(rt.error)}</div>
+      <div class="kv"><b>类别</b>${rt.classes.map(c=>`<span class="chip">${esc(c)}</span>`).join(' ')}</div>
+      <div class="note" style="margin-top:8px">轻量化路线：MobileNetV3-Small 迁移学习 + 剪枝/量化导出 ONNX，端侧 Android 与云端共用同一权重；YOLOv8n 检测与 U-Net 分割为规划版（candidate）。</div></div>
+    <div class="panel"><h3>登记候选模型</h3>
+      <label class="f">版本号</label><input id="mV" placeholder="v3.1.0-mobilenetv3s" style="width:100%">
+      <label class="f">说明</label><input id="mNote" placeholder="增量微调 + INT8 量化" style="width:100%">
+      <div class="row" style="margin-top:10px"><button class="btn small" onclick="regModel()">登记为 candidate</button></div>
+      <div class="note" style="margin-top:8px">激活后模型版本状态切为 active，其余归档（权重文件替换后重启服务生效）。</div></div></div>
+    <div class="panel"><h3>模型版本列表</h3><table><thead><tr><th>版本</th><th>结构</th><th>输入</th><th>类别数</th><th>Accuracy</th><th>Macro-F1</th><th>量化</th><th>状态</th><th>说明</th><th>操作</th></tr></thead><tbody>
+    ${m.versions.map(v=>`<tr><td><b>${esc(v.version)}</b></td><td>${esc(v.arch)}</td><td>${v.input_size}</td><td>${v.classes.length}</td>
+      <td>${(v.accuracy*100).toFixed(1)}%</td><td>${(v.macro_f1*100).toFixed(1)}%</td><td>${v.quantized?'是':'否'}</td>
+      <td><span class="chip ${v.status==='active'?'':'gray'}">${v.status}</span></td><td>${esc(v.note)}</td>
+      <td>${v.status!=='active'?`<button class="btn small ghost" onclick="actModel(${v.id})">激活</button>`:'—'}</td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+window.regModel = async function(){ try{ await api('/models',{method:'POST',body:{version:$('#mV').value.trim(), note:$('#mNote').value.trim()}}); toast('已登记'); pageModels(); }catch(e){ toast(e.message); } };
+window.actModel = async function(id){ try{ await api(`/models/${id}/activate`,{method:'POST'}); toast('已激活'); pageModels(); }catch(e){ toast(e.message); } };
+
+/* ---------------- 样本池 ---------------- */
+async function pageSamples(){
+  const rows = await api('/feedback-samples');
+  const isExpert = ['admin','expert'].includes(S.user.role);
+  $('#view').innerHTML = `<div class="panel"><h3>模型反馈闭环样本池（${rows.length}）<span class="more">果农标记“识别不准” → 专家复核打标 → 入池 <code>server/data/sample_pool/&lt;标签&gt;/</code> → 增量训练</span></h3>
+    <table><thead><tr><th>图片</th><th>果农</th><th>模型识别</th><th>置信度/分级</th><th>果农理由</th><th>状态</th><th>专家标签</th><th>时间</th>${isExpert?'<th>复核</th>':''}</tr></thead><tbody>
+    ${rows.map(f=>`<tr><td>${f.image_url?`<img class="thumb" style="width:48px;height:48px" src="${assetURL(f.image_url)}">`:'—'}</td><td>${esc(f.user_name)}</td>
+      <td>${esc(f.disease_name)}</td><td>${(f.confidence*100).toFixed(1)}% · ${esc(f.grade)}</td><td>${esc(f.reason)}</td>
+      <td><span class="chip ${f.status==='accepted'?'':f.status==='rejected'?'gray':'warn'}">${({pending:'待复核',accepted:'已入池',rejected:'已退回'})[f.status]}</span></td>
+      <td>${esc(f.expert_label||'—')}</td><td>${fmt(f.created_at)}</td>
+      ${isExpert?`<td>${f.status==='pending'?`<select id="lb${f.id}" style="max-width:130px">${S.diseases.map(d=>`<option value="${d.disease_key}">${esc(d.name)}</option>`).join('')}</select>
+        <button class="btn small" onclick="fbReview(${f.id},'accepted')">入池</button> <button class="btn small ghost" onclick="fbReview(${f.id},'rejected')">退回</button>`:'—'}</td>`:''}</tr>`).join('') || '<tr><td colspan="9" class="empty">暂无反馈样本</td></tr>'}
+    </tbody></table>
+    <div class="row" style="margin-top:12px">${S.user.role==='admin'?`<button class="btn small ghost" onclick="exportPool()">查看再训练导出清单</button>`:''}<span class="note" id="expNote"></span></div></div>`;
+}
+window.fbReview = async function(id, verdict){
+  try{
+    const body = {verdict}; if(verdict==='accepted') body.label = $('#lb'+id).value;
+    await api(`/feedback-samples/${id}/review`,{method:'POST',body}); toast(verdict==='accepted'?'已入池并写入 manifest':'已退回'); pageSamples();
+  }catch(e){ toast(e.message); }
+};
+window.exportPool = async function(){ try{ const r = await api('/feedback-samples/export'); $('#expNote').textContent = `已入池 ${r.count} 条 · 目录：${r.dir} · ${r.manifest?'清单：'+r.manifest:''}`; toast('已入池 '+r.count+' 条'); }catch(e){ toast(e.message); } };
+
+/* ---------------- 开放 API ---------------- */
+async function pageOpen(){
+  const keys = await api('/api-keys');
+  $('#view').innerHTML = `<div class="grid2"><div class="panel"><h3>开放 API 密钥${S.user.role==='admin'?'<button class="btn small" onclick="newKeyForm()">+ 新建密钥</button>':''}</h3>
+    <table><thead><tr><th>名称</th><th>前缀</th><th>范围</th><th>状态</th><th>最近调用</th><th>操作</th></tr></thead><tbody>
+    ${keys.map(k=>`<tr><td>${esc(k.name)}</td><td><code>${esc(k.key_prefix)}…</code></td><td>${esc(k.scope)}</td>
+      <td><span class="chip ${k.enabled?'':'gray'}">${k.enabled?'启用':'停用'}</span></td><td>${fmt(k.last_used_at)}</td>
+      <td>${k.enabled&&S.user.role==='admin'?`<button class="btn small ghost" onclick="disableKey(${k.id})">停用</button>`:'—'}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">暂无密钥</td></tr>'}
+    </tbody></table></div>
+    <div class="panel"><h3>接口说明（请求头 X-API-Key）</h3>
+      <div class="kv"><b>GET</b><code>/open/v1/ping</code><span class="note">连通性检查</span></div>
+      <div class="kv"><b>GET</b><code>/open/v1/diagnoses/summary?days=30</code><span class="note">按病种/地块汇总，供农资平台与政府监管</span></div>
+      <div class="kv"><b>GET</b><code>/open/v1/alerts/active</code><span class="note">近 7 天活跃预警</span></div>
+      <div class="kv"><b>GET</b><code>/open/v1/trace/&lt;code&gt;</code><span class="note">溯源查询</span></div>
+      <div class="note" style="margin-top:8px">完整在线文档：<a href="${API_BASE}/docs" target="_blank">${API_BASE}/docs</a>（Swagger UI）</div></div></div>`;
+}
+window.newKeyForm = function(){
+  openModal(`<h3>新建开放 API 密钥</h3><label class="f">对接方名称</label><input id="kName" placeholder="农资平台 / 政府监管平台" style="width:100%">
+    <label class="f">权限范围</label><input id="kScope" value="read,trace,alerts" style="width:100%">
+    <div class="row" style="margin-top:14px"><button class="btn" onclick="createKey()">生成</button><button class="btn ghost" onclick="closeModal()">取消</button></div>`);
+};
+window.createKey = async function(){
+  try{ const r = await api('/api-keys',{method:'POST',body:{name:$('#kName').value.trim(), scope:$('#kScope').value.trim()}});
+    openModal(`<h3>API Key 已生成</h3><div class="note">请立即保存，明文只显示这一次：</div>
+      <div style="background:#F3F7F2;padding:12px;border-radius:9px;margin:10px 0;font-family:monospace;word-break:break-all">${esc(r.api_key)}</div>
+      <button class="btn" onclick="closeModal();pageOpen()">我已保存</button>`);
+  }catch(e){ toast(e.message); }
+};
+window.disableKey = async function(id){ try{ await api(`/api-keys/${id}`,{method:'DELETE'}); toast('已停用'); pageOpen(); }catch(e){ toast(e.message); } };
+
+/* ---------------- 用户 ---------------- */
+async function pageUsers(){
+  const users = await api('/users');
+  $('#view').innerHTML = `<div class="panel"><h3>用户与角色${S.user.role==='admin'?'<button class="btn small" onclick="newUserForm()">+ 新建账号</button>':''}</h3>
+    <table><thead><tr><th>ID</th><th>手机号</th><th>昵称</th><th>角色</th><th>单位</th><th>职务/职称</th><th>最近登录</th></tr></thead><tbody>
+    ${users.map(u=>`<tr><td>${u.id}</td><td>${esc(u.phone)}</td><td>${esc(u.nickname)}</td><td><span class="chip">${ROLE_CN[u.role]||u.role}</span></td>
+      <td>${esc(u.org)||'—'}</td><td>${esc(u.title)||'—'}</td><td>${fmt(u.last_login_at)}</td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+window.newUserForm = function(){
+  openModal(`<h3>新建账号</h3><label class="f">手机号</label><input id="uPhone" style="width:100%"><label class="f">昵称</label><input id="uNick" style="width:100%">
+    <label class="f">角色</label><select id="uRole" style="width:100%"><option value="farmer">果农</option><option value="expert">专家</option><option value="admin">管理员/合作社</option></select>
+    <label class="f">单位</label><input id="uOrg" style="width:100%"><label class="f">初始密码</label><input id="uPwd" value="123456" style="width:100%">
+    <div class="row" style="margin-top:14px"><button class="btn" onclick="submitUser()">创建</button><button class="btn ghost" onclick="closeModal()">取消</button></div>`);
+};
+window.submitUser = async function(){
+  try{ await api('/users',{method:'POST',body:{phone:$('#uPhone').value.trim(), nickname:$('#uNick').value.trim(), role:$('#uRole').value, org:$('#uOrg').value.trim(), password:$('#uPwd').value}}); closeModal(); toast('账号已创建'); pageUsers(); }catch(e){ toast(e.message); }
+};
+
+function openModal(html){ $('#modal').innerHTML = html; $('#mask').style.display='flex'; }
+function closeModal(){ $('#mask').style.display='none'; }
+window.closeModal = closeModal;
+$('#mask').addEventListener('click', e => { if(e.target.id==='mask') closeModal(); });
+
+/* ---------------- 启动 ---------------- */
+(async function(){
+  if(S.token){
+    try{ const u = await api('/users/me'); S.user = u; boot(); return; }catch(e){}
+  }
+})();
+
 //]]>
 </script>
 </body>
