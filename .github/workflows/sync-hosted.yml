@@ -25,7 +25,7 @@ jobs:
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
           curl -L --fail --retry 3 -A "$UA" -o admin-3.0.0.xhtml "https://aka.doubaocdn.com/s/vQ339T2u7p"
           curl -L --fail --retry 3 -A "$UA" -o download-3.0.0.xhtml "https://aka.doubaocdn.com/s/6mQ9nwJP2j"
-          curl -L --fail --retry 3 -A "$UA" -o download-full-3.0.0.xhtml "https://aka.doubaocdn.com/s/iTYRy3o0Ff"
+          curl -L --fail --retry 3 -A "$UA" -o download-full-3.0.0.xhtml "https://aka.doubaocdn.com/s/w8LjUoCbp7"
           ls -l admin-3.0.0.xhtml download-3.0.0.xhtml download-full-3.0.0.xhtml
 
       - name: Commit hosted pages
