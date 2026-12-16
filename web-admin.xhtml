@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>苹安卫士 · Web 管理后台 v3.0</title>
+<style>
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0E3B12;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
+#frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#fff;z-index:2;}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#D7EBD8;font-size:14px;letter-spacing:.5px;z-index:1;text-align:center;padding:20px;}
+</style>
+</head>
+<body>
+<div id="load">正在加载 Web 管理后台…</div>
+<iframe id="frame" title="苹安卫士 Web 管理后台"></iframe>
+<script type="text/javascript">
+//<![CDATA[
+(function(){
+  try{
+    var q = new URLSearchParams(location.search).get('api');
+    if(q){
+      var v = String(q).trim().replace(/\/+$/, '');
+      if(v) localStorage.setItem('pg_api', v);
+    }
+  }catch(e){}
+  var f = document.getElementById('frame');
+  var l = document.getElementById('load');
+  fetch('web-admin-app.txt', {cache: 'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.text();
+  }).then(function(html){
+    var blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+    var u = URL.createObjectURL(blob);
+    f.onload = function(){
+      if(l && l.parentNode) l.parentNode.removeChild(l);
+    };
+    f.src = u;
+  }).catch(function(e){
+    if(l) l.textContent = '加载后台失败：' + e.message + '，请刷新重试';
+  });
+})();
+//]]>
+</script>
+</body>
+</html>
