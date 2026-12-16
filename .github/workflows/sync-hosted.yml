@@ -1,0 +1,63 @@
+name: sync-hosted
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/sync-hosted.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fetch hosted pages
+        run: |
+          set -e
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+          curl -L --fail --retry 3 -A "$UA" -o admin-3.0.0.xhtml "https://aka.doubaocdn.com/s/vQ339T2u7p"
+          curl -L --fail --retry 3 -A "$UA" -o download-3.0.0.xhtml "https://aka.doubaocdn.com/s/6mQ9nwJP2j"
+          curl -L --fail --retry 3 -A "$UA" -o download-full-3.0.0.xhtml "https://aka.doubaocdn.com/s/iTYRy3o0Ff"
+          ls -l admin-3.0.0.xhtml download-3.0.0.xhtml download-full-3.0.0.xhtml
+
+      - name: Commit hosted pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add admin-3.0.0.xhtml download-3.0.0.xhtml download-full-3.0.0.xhtml
+          git commit -m "chore: publish online web admin + updated download pages [skip ci]" || echo "no changes"
+          git push origin main
+
+      - name: Fetch full-stack zip
+        run: |
+          set -e
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+          curl -L --fail --retry 3 -A "$UA" -o PingAnGuard_v3.0.0_FullStack.zip "https://aka.doubaocdn.com/s/h8ewMpFU2F"
+          ls -l PingAnGuard_v3.0.0_FullStack.zip
+          echo "5fe424eee746ebe93862cf142e196ec1e5f4cd282f1e75347ccfa44ddb12d5b2  PingAnGuard_v3.0.0_FullStack.zip" | sha256sum -c -
+
+      - name: Publish full-stack release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view v3.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create v3.0.0 --repo "$GITHUB_REPOSITORY" --title "苹安卫士 v3.0.0 云端协同版（APK + 完整集成包）" --notes "Android APK + FastAPI 后端源码 + ONNX 模型 + Web 管理后台 + MySQL 19 表脚本 + 项目设计说明书 PDF 完整集成包。"
+          gh release upload v3.0.0 PingAnGuard_v3.0.0_FullStack.zip --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Attach APK to release (optional)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+          curl -L --fail --retry 2 -A "$UA" -o PingAnGuard_v3.0.0_cloud.apk "https://aka.doubaocdn.com/s/LXlw2FfBZC"
+          sha256sum PingAnGuard_v3.0.0_cloud.apk
+          gh release upload v3.0.0 PingAnGuard_v3.0.0_cloud.apk --repo "$GITHUB_REPOSITORY" --clobber
