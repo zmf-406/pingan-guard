@@ -97,7 +97,7 @@ footer{margin-top:34px;padding:22px 0 30px;color:var(--sub);font-size:12.5px;tex
       <li>Web 管理后台</li>
       <li>开放 API</li>
     </ul>
-    <a class="btn" href="https://aka.doubaocdn.com/s/LXlw2FfBZC" download="PingAnGuard_v3.0.0_cloud.apk">
+    <a class="btn" id="dlBtn" href="https://aka.doubaocdn.com/s/LXlw2FfBZC" download="PingAnGuard_v3.0.0_cloud.apk">
       ⬇ 下载安装包（APK）
       <small>PingAnGuard_v3.0.0_cloud.apk · 21.4 MB</small>
     </a>
@@ -280,7 +280,7 @@ footer{margin-top:34px;padding:22px 0 30px;color:var(--sub);font-size:12.5px;tex
   <h2>常见问题</h2>
   <details><summary>登录提示“未连接云端服务器，已进入离线模式”？</summary><p>说明手机访问不到后端。检查：① 电脑上 uvicorn 是否已启动在 8000 端口；② Windows 防火墙是否放行 8000；③ 模拟器用 http://10.0.2.2:8000，真机用电脑局域网 IP 且手机与电脑在同一 Wi-Fi；④ 登录页的服务器地址是否填对。</p></details>
   <details><summary>识病结果页没有“申请专家复核”和“识别不准”按钮？</summary><p>这两个按钮只在云端识别成功时出现（需要后端在线并已登录云端账号）。离线回退到端侧模型时仅展示本地百科的识别结果与防治建议。</p></details>
-  <details><summary>下载下来没有 .apk 后缀？</summary><p>部分浏览器保存直链时会丢扩展名。用页面顶部「下载安装包」按钮，或手动重命名为 PingAnGuard_v3.0.0_cloud.apk 再安装。</p></details>
+  <details><summary>下载下来没有 .apk 后缀？</summary><p>页面按钮会自动用文件名 PingAnGuard_v3.0.0_cloud.apk 保存；若浏览器直接跳转直链导致没有后缀，手动重命名为 .apk 再安装。</p></details>
   <details><summary>能覆盖安装 v2.0.1 吗？</summary><p>可以，同一张签名证书，直接覆盖安装，本地账号与历史识别记录保留；新版本首次启动后建议退出并在登录页用云端账号重新登录以启用云端协同功能。</p></details>
   <details><summary>AI 对话怎么用？</summary><p>「我的 → 设置」填写 DeepSeek API Key，模型名保留默认 deepseek-flash，点「保存并测试 Key」；不填不影响识别、预警、问诊等其它功能。</p></details>
   <details><summary>电脑上能用吗？</summary><p>APP 需要 Android 8.0 及以上手机或平板（模拟器可选 x86_64 镜像）；Windows 上没有客户端，但可用浏览器打开同一后端的 Web 管理后台 /admin。</p></details>
@@ -292,5 +292,27 @@ footer{margin-top:34px;padding:22px 0 30px;color:var(--sub);font-size:12.5px;tex
 </footer>
 
 </div>
+<script>
+(function(){
+  var btn=document.getElementById('dlBtn');
+  if(!btn)return;
+  var url=btn.getAttribute('href'),name=btn.getAttribute('download'),busy=false;
+  btn.addEventListener('click',function(e){
+    if(!window.fetch||!window.Blob||!window.URL||!URL.createObjectURL)return;
+    e.preventDefault();
+    if(busy)return;busy=true;
+    var small=btn.querySelector('small'),old=small?small.textContent:'';
+    if(small)small.textContent='正在准备安装包（约 21 MB），请稍候…';
+    fetch(url).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.blob();}).then(function(b){
+      var a=document.createElement('a');var u=URL.createObjectURL(b);
+      a.href=u;a.download=name;document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(u);a.remove();busy=false;if(small)small.textContent=old;},4000);
+    }).catch(function(){
+      busy=false;if(small)small.textContent=old;
+      window.location.href=url;
+    });
+  });
+})();
+</script>
 </body>
 </html>
