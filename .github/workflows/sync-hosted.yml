@@ -23,17 +23,19 @@ jobs:
         run: |
           set -e
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
-          curl -L --fail --retry 3 -A "$UA" -o admin-3.0.0.xhtml "https://aka.doubaocdn.com/s/vQ339T2u7p"
-          curl -L --fail --retry 3 -A "$UA" -o download-3.0.0.xhtml "https://aka.doubaocdn.com/s/6mQ9nwJP2j"
-          curl -L --fail --retry 3 -A "$UA" -o download-full-3.0.0.xhtml "https://aka.doubaocdn.com/s/w8LjUoCbp7"
-          ls -l admin-3.0.0.xhtml download-3.0.0.xhtml download-full-3.0.0.xhtml
+          curl -L --fail --retry 3 -A "$UA" -o web-admin-app.txt "https://aka.doubaocdn.com/s/tyS3Zu38lw"
+          curl -L --fail --retry 3 -A "$UA" -o download-3.0.0.xhtml "https://aka.doubaocdn.com/s/ASIizSXy5G"
+          cp download-3.0.0.xhtml app-download.xhtml
+          curl -L --fail --retry 3 -A "$UA" -o download-full-3.0.0.xhtml "https://aka.doubaocdn.com/s/yBrZf8z15A"
+          cp download-full-3.0.0.xhtml fullstack-download.xhtml
+          ls -l web-admin-app.txt download-3.0.0.xhtml app-download.xhtml download-full-3.0.0.xhtml fullstack-download.xhtml
 
       - name: Commit hosted pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add admin-3.0.0.xhtml download-3.0.0.xhtml download-full-3.0.0.xhtml
-          git commit -m "chore: publish online web admin + updated download pages [skip ci]" || echo "no changes"
+          git add web-admin-app.txt download-3.0.0.xhtml app-download.xhtml download-full-3.0.0.xhtml fullstack-download.xhtml
+          git commit -m "chore: publish online web admin app + download pages [skip ci]" || echo "no changes"
           git push origin main
 
       - name: Fetch full-stack zip
@@ -51,13 +53,3 @@ jobs:
           gh release view v3.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create v3.0.0 --repo "$GITHUB_REPOSITORY" --title "苹安卫士 v3.0.0 云端协同版（APK + 完整集成包）" --notes "Android APK + FastAPI 后端源码 + ONNX 模型 + Web 管理后台 + MySQL 19 表脚本 + 项目设计说明书 PDF 完整集成包。"
           gh release upload v3.0.0 PingAnGuard_v3.0.0_FullStack.zip --repo "$GITHUB_REPOSITORY" --clobber
-
-      - name: Attach APK to release (optional)
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
-          curl -L --fail --retry 2 -A "$UA" -o PingAnGuard_v3.0.0_cloud.apk "https://aka.doubaocdn.com/s/LXlw2FfBZC"
-          sha256sum PingAnGuard_v3.0.0_cloud.apk
-          gh release upload v3.0.0 PingAnGuard_v3.0.0_cloud.apk --repo "$GITHUB_REPOSITORY" --clobber
