@@ -28,6 +28,12 @@ a{color:var(--g700);}
 .btn{display:inline-flex;align-items:center;gap:10px;background:#FFD77A;color:#1B3A1D;font-weight:800;font-size:18px;text-decoration:none;padding:15px 30px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.25);}
 .btn:hover{background:#FFE39A;}
 .btn small{display:block;font-weight:500;font-size:11.5px;color:#4B5E33;}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none;font-size:16px;}
+.btn.ghost:hover{background:rgba(255,255,255,.24);}
+.btn.ghost small{color:#D7EBD8;}
+.navlink{color:#FFD77A;text-decoration:none;font-size:13px;font-weight:700;margin-left:16px;}
+.navlink:hover{text-decoration:underline;}
 .meta{margin-top:12px;font-size:12px;color:#B9D6BC;word-break:break-all;}
 section{padding:34px 0 6px;}
 h2{font-size:21px;margin:0 0 6px;color:var(--g900);}
@@ -55,6 +61,7 @@ td code{background:#EEF3EC;border-radius:5px;padding:1px 6px;font-size:12.5px;co
 .sc .m{color:#5F6F62;font-size:9.5px;}
 .pill{display:inline-block;border-radius:999px;padding:1px 7px;font-size:9px;font-weight:700;background:#FFF3DC;color:#B26A00;}
 .row{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.dot{width:6px;height:6px;border-radius:50%;background:#E53935;display:inline-block;margin-right:4px;}
 .mini{height:5px;border-radius:3px;background:#EAF1E8;overflow:hidden;margin-top:4px;}
 .mini i{display:block;height:100%;background:#2E7D32;}
 .cap{text-align:center;font-size:12px;color:var(--sub);margin-top:8px;}
@@ -80,7 +87,7 @@ footer{margin-top:34px;padding:22px 0 30px;color:var(--sub);font-size:12.5px;tex
       <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" fill="#EAF6EA"/><path d="M9 20c0-6 5-10 14-11-1 8-5 13-11 13-1.5 0-3-1-3-2Z" fill="#2E7D32"/><path d="M9 22c3-4 7-7 12-9" stroke="#EAF6EA" stroke-width="1.4" stroke-linecap="round"/></svg>
       <span>苹安卫士</span>
     </div>
-    <nav><span>苹果树健康检测 · v3.0.0 云端协同版</span></nav>
+    <nav><span>苹果树健康检测 · v3.0.0 云端协同版</span><a class="navlink" href="https://testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/admin-3.0.0.xhtml" target="_blank" rel="noopener">Web 管理后台 →</a></nav>
   </div>
 </div>
 
@@ -97,11 +104,19 @@ footer{margin-top:34px;padding:22px 0 30px;color:var(--sub);font-size:12.5px;tex
       <li>Web 管理后台</li>
       <li>开放 API</li>
     </ul>
-    <a class="btn" id="dlBtn" href="https://aka.doubaocdn.com/s/LXlw2FfBZC" download="PingAnGuard_v3.0.0_cloud.apk">
-      ⬇ 下载安装包（APK）
-      <small>PingAnGuard_v3.0.0_cloud.apk · 21.4 MB</small>
-    </a>
+    <div class="btns">
+      <a class="btn" id="dlBtn" href="https://aka.doubaocdn.com/s/LXlw2FfBZC" download="PingAnGuard_v3.0.0_cloud.apk">
+        ⬇ 下载安装包（APK）
+        <small>PingAnGuard_v3.0.0_cloud.apk · 21.4 MB</small>
+      </a>
+      <a class="btn ghost" href="https://testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/admin-3.0.0.xhtml" target="_blank" rel="noopener">
+        🖥 进入 Web 管理后台（在线）
+        <small>点击直达数据大屏 · 后端填 http://127.0.0.1:8000</small>
+      </a>
+    </div>
     <div class="meta">SHA-256：16BD612184AE00B8118E6C8304FA796AE521E401D7554C50DFDF92450393AEBE · versionCode 4 / versionName 3.0.0 · 包名 com.pingan.guard</div>
+    <div class="meta">Web 管理后台在线地址：https://testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/admin-3.0.0.xhtml （需电脑已启动本机后端；Chrome 首次登录点“允许”访问本地网络）</div>
+    <div class="meta">完整代码集成包（后端 + 模型 + 数据库 + 说明书 + APK，29.1 MB）：<a href="https://testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/download-full-3.0.0.xhtml" target="_blank" rel="noopener" style="color:#FFD77A;font-weight:700;">打开集成包下载页 →</a></div>
   </div>
 </div>
 
@@ -120,7 +135,7 @@ footer{margin-top:34px;padding:22px 0 30px;color:var(--sub);font-size:12.5px;tex
 
 <section>
   <h2>核心功能一览</h2>
-  <p class="lead">九大功能全部可用，数据实时来自本机 FastAPI 后端与 MySQL（库名 pingan_guard_v3，root / root）。</p>
+  <p class="lead">九大功能全部可用，数据实时来自本机 FastAPI 后端与 MySQL（库名 <code style="background:#EEF3EC;border-radius:5px;padding:1px 6px;font-size:12.5px;">pingan_guard_v3</code>，root / root）。</p>
   <div class="grid g3">
     <div class="card"><span class="tag">01 拍照识病</span><h3>病害名称 + 置信度 + 分级 + 病斑标注</h3><p>拍照或相册上传，云端返回病害名、Top-3 置信度、病情分级（健康/轻度/中度/重度）、病斑占比与病斑标注框；服务器不可达时自动回退端侧 MobileNetV3 + ONNX Runtime 离线识别。</p></div>
     <div class="card"><span class="tag">02 地块管理</span><h3>经纬度画块 · 绑定设备 · 环境曲线</h3><p>按中心点与边界顶点登记地块（品种、生育期、面积），绑定气象站/摄像头/杀虫灯，查看近 72 小时温湿度曲线与实时环境风险规则评分。</p></div>
@@ -129,14 +144,14 @@ footer{margin-top:34px;padding:22px 0 30px;color:var(--sub);font-size:12.5px;tex
     <div class="card"><span class="tag">05 专家问诊</span><h3>图文上传 · 复核纠正 · 案例库</h3><p>果农上传图文或从识别结果一键发起复核，专家在线回复、纠正病名并结案，公开后进入案例库供检索。</p></div>
     <div class="card"><span class="tag">06 农事记录</span><h3>打药 / 施肥 / 修剪 → 生产档案</h3><p>记录物料、用量、方式、安全间隔期，按地块形成生产档案并自动计算“最早安全采收日”。</p></div>
     <div class="card"><span class="tag">07 统计看板</span><h3>病害趋势 · 区域热力 · 设备在线率</h3><p>近 14 天病害趋势柱状图、按地块综合风险分着色的区域热力图、设备在线率与待复核样本数。</p></div>
-    <div class="card"><span class="tag gold">08 模型反馈闭环</span><h3>“识别不准” → 人工复核 → 再训练样本池</h3><p>果农在结果页标记“识别不准”，样本进入待复核池，专家打标后按类别落盘到 server/data/sample_pool/ 并写 manifest，用于增量微调。</p></div>
+    <div class="card"><span class="tag gold">08 模型反馈闭环</span><h3>“识别不准” → 人工复核 → 再训练样本池</h3><p>果农在结果页标记“识别不准”，样本进入待复核池，专家打标后按类别落盘到 <code>server/data/sample_pool/</code> 并写 manifest，用于增量微调。</p></div>
     <div class="card"><span class="tag gold">09 可选溯源</span><h3>批次二维码 · 检测与农事时间线</h3><p>按地块和采收日期生成批次，自动生成溯源二维码，扫码展示产地、检测汇总与农事时间线。</p></div>
   </div>
 </section>
 
 <section>
-  <h2>界面预览（按 v3.0.0 实测界面绘制）</h2>
-  <p class="lead">所有页面均在 Android 模拟器上连接本机后端实测通过；以下为对应页面的样式示意。</p>
+  <h2>界面实拍（v3.0.0 模拟器实测）</h2>
+  <p class="lead">以下为样式示意，真实运行截图见交付目录；所有页面均在 Android 14 模拟器上连接本机后端实测通过。</p>
   <div class="shots">
     <div>
       <div class="phone"><div class="screen">
@@ -237,12 +252,12 @@ footer{margin-top:34px;padding:22px 0 30px;color:var(--sub);font-size:12.5px;tex
 <section>
   <h2>这个版本改了什么（v2.0.1 → v3.0.0）</h2>
   <div class="grid g2">
-    <div class="card"><h3>从单机到云端协同</h3><p>后端升级为 FastAPI + MySQL pingan_guard_v3（19 张表），提供鉴权、地块、设备、环境、诊断、预警、方案、问诊、农事、批次、样本池、模型版本、开放 API 等全量 REST 接口，统一 {code,message,data} 信封。</p></div>
-    <div class="card"><h3>云端 AI 识病 + 端侧兜底</h3><p>拍照识病走 POST /api/v1/diagnose：MobileNetV3 分类 + 病斑分割（阈值/闭运算/孔洞填充/网格连通域）输出病情分级与病斑标注框；网络失败自动切换端侧 ONNX 模型，不耽误农时。</p></div>
+    <div class="card"><h3>从单机到云端协同</h3><p>后端升级为 FastAPI + MySQL <code>pingan_guard_v3</code>（19 张表），提供鉴权、地块、设备、环境、诊断、预警、方案、问诊、农事、批次、样本池、模型版本、开放 API 等全量 REST 接口，统一 <code>{code,message,data}</code> 信封。</p></div>
+    <div class="card"><h3>云端 AI 识病 + 端侧兜底</h3><p>拍照识病走 <code>POST /api/v1/diagnose</code>：MobileNetV3 分类 + 病斑分割（阈值/闭运算/孔洞填充/网格连通域）输出病情分级与病斑标注框；网络失败自动切换端侧 ONNX 模型，不耽误农时。</p></div>
     <div class="card"><h3>三端角色工作台</h3><p>登录接口返回 role，APP 工作台按果农 / 专家 / 管理员动态渲染入口；未登录或后端不可达时可退回本机离线账号。</p></div>
     <div class="card"><h3>综合风险模型</h3><p>综合风险 = 100 ×（0.40 × 识别置信度 + 0.35 × 环境风险分/100 + 0.25 × 生育期易感权重），≥55 分自动推送病害风险预警；褐斑/斑点落叶/白粉/锈病四套环境规则。</p></div>
-    <div class="card"><h3>Web 管理后台</h3><p>后端内置单文件后台 http://电脑IP:8000/admin：数据大屏、园区地块、设备管理、问诊复核、模型版本、样本池、开放 API、用户管理。</p></div>
-    <div class="card"><h3>DeepSeek 对话</h3><p>设置页填写 DeepSeek API Key 后可“让 AI 解读这份结果”；默认模型 deepseek-flash（展示名 DeepSeek-V4.1-Flash），Key 只存本机。</p></div>
+    <div class="card"><h3>Web 管理后台</h3><p>单文件后台，支持本机 <code>http://127.0.0.1:8000/admin</code> 与在线地址 <code>testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/admin-3.0.0.xhtml</code> 两种打开方式：数据大屏、园区地块、设备管理、问诊复核、模型版本、样本池、开放 API、用户管理；登录页可配置后端地址。</p></div>
+    <div class="card"><h3>DeepSeek 对话</h3><p>设置页填写 DeepSeek API Key 后可“让 AI 解读这份结果”；默认模型 <code>deepseek-flash</code>（展示名 DeepSeek-V4.1-Flash），Key 只存本机。</p></div>
   </div>
 </section>
 
@@ -250,11 +265,11 @@ footer{margin-top:34px;padding:22px 0 30px;color:var(--sub);font-size:12.5px;tex
   <h2>部署与连接（本地运行，无需租服务器）</h2>
   <table>
     <tr><th>项目</th><th>说明</th></tr>
-    <tr><td>后端启动</td><td>cd server 后 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000；依赖 FastAPI、uvicorn、pymysql、onnxruntime、pillow、qrcode</td></tr>
-    <tr><td>数据库</td><td>MySQL 8.0，用户名 root / 密码 root，库名 pingan_guard_v3（首次启动自动建表 + 种子数据）</td></tr>
-    <tr><td>APP 服务器地址</td><td>登录页 / 设置页可填：模拟器用 http://10.0.2.2:8000，真机填电脑局域网 IP（如 http://192.168.x.x:8000），需同一 Wi-Fi</td></tr>
-    <tr><td>Web 管理后台</td><td>浏览器访问 http://127.0.0.1:8000/admin，用管理员账号登录</td></tr>
-    <tr><td>开放 API</td><td>/open/v1/ping、/open/v1/diagnoses/summary、/open/v1/alerts/active、/open/v1/trace/{code}，请求头 X-API-Key</td></tr>
+    <tr><td>后端启动</td><td><code>cd server</code> 后 <code>python -m uvicorn app.main:app --host 0.0.0.0 --port 8000</code>；依赖 FastAPI、uvicorn、pymysql、onnxruntime、pillow、qrcode</td></tr>
+    <tr><td>数据库</td><td>MySQL 8.0，用户名 <code>root</code> / 密码 <code>root</code>，库名 <code>pingan_guard_v3</code>（首次启动自动建表 + 种子数据）</td></tr>
+    <tr><td>APP 服务器地址</td><td>登录页 / 设置页可填：模拟器用 <code>http://10.0.2.2:8000</code>，真机填电脑局域网 IP（如 <code>http://192.168.x.x:8000</code>），需同一 Wi-Fi</td></tr>
+    <tr><td>Web 管理后台</td><td>本机：浏览器访问 <code>http://127.0.0.1:8000/admin</code>；在线：<code>https://testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/admin-3.0.0.xhtml</code>（后端地址默认 <code>http://127.0.0.1:8000</code>，Chrome 首次登录需点“允许”访问本地网络），用管理员账号登录</td></tr>
+    <tr><td>开放 API</td><td><code>/open/v1/ping</code>、<code>/open/v1/diagnoses/summary</code>、<code>/open/v1/alerts/active</code>、<code>/open/v1/trace/{code}</code>，请求头 <code>X-API-Key</code></td></tr>
     <tr><td>端侧离线模型</td><td>MobileNetV3-Small 192×192 4 类 ONNX（6.1 MB）随 APK 打包，ONNX Runtime 1.17.1 CPU 推理</td></tr>
     <tr><td>签名与包信息</td><td>自签名 release，与原 v2 同证书可直接覆盖升级；versionCode 4 / versionName 3.0.0；包名 com.pingan.guard</td></tr>
   </table>
@@ -280,7 +295,7 @@ footer{margin-top:34px;padding:22px 0 30px;color:var(--sub);font-size:12.5px;tex
   <h2>常见问题</h2>
   <details><summary>登录提示“未连接云端服务器，已进入离线模式”？</summary><p>说明手机访问不到后端。检查：① 电脑上 uvicorn 是否已启动在 8000 端口；② Windows 防火墙是否放行 8000；③ 模拟器用 http://10.0.2.2:8000，真机用电脑局域网 IP 且手机与电脑在同一 Wi-Fi；④ 登录页的服务器地址是否填对。</p></details>
   <details><summary>识病结果页没有“申请专家复核”和“识别不准”按钮？</summary><p>这两个按钮只在云端识别成功时出现（需要后端在线并已登录云端账号）。离线回退到端侧模型时仅展示本地百科的识别结果与防治建议。</p></details>
-  <details><summary>下载下来没有 .apk 后缀？</summary><p>页面按钮会自动用文件名 PingAnGuard_v3.0.0_cloud.apk 保存；若浏览器直接跳转直链导致没有后缀，手动重命名为 .apk 再安装。</p></details>
+  <details><summary>下载下来没有 .apk 后缀？</summary><p>部分浏览器保存直链时会丢扩展名。用页面顶部「下载安装包」按钮，或手动重命名为 PingAnGuard_v3.0.0_cloud.apk 再安装。</p></details>
   <details><summary>能覆盖安装 v2.0.1 吗？</summary><p>可以，同一张签名证书，直接覆盖安装，本地账号与历史识别记录保留；新版本首次启动后建议退出并在登录页用云端账号重新登录以启用云端协同功能。</p></details>
   <details><summary>AI 对话怎么用？</summary><p>「我的 → 设置」填写 DeepSeek API Key，模型名保留默认 deepseek-flash，点「保存并测试 Key」；不填不影响识别、预警、问诊等其它功能。</p></details>
   <details><summary>电脑上能用吗？</summary><p>APP 需要 Android 8.0 及以上手机或平板（模拟器可选 x86_64 镜像）；Windows 上没有客户端，但可用浏览器打开同一后端的 Web 管理后台 /admin。</p></details>
@@ -291,7 +306,6 @@ footer{margin-top:34px;padding:22px 0 30px;color:var(--sub);font-size:12.5px;tex
   <div style="margin-top:4px;">SHA-256：16BD612184AE00B8118E6C8304FA796AE521E401D7554C50DFDF92450393AEBE</div>
 </footer>
 
-</div>
 <script>
 (function(){
   var btn=document.getElementById('dlBtn');
@@ -314,5 +328,6 @@ footer{margin-top:34px;padding:22px 0 30px;color:var(--sub);font-size:12.5px;tex
   });
 })();
 </script>
+</div>
 </body>
 </html>

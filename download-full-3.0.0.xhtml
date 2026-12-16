@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>苹安卫士 v3.0.0 · 完整代码集成包下载（后端 + 模型 + 数据库 + APK + 说明书）</title>
+<style>
+:root{--g900:#123B16;--g800:#1B5E20;--g700:#2E7D32;--g50:#F1F6F0;--ink:#1D2A20;--sub:#5F6F62;--line:#DFE8DD;--gold:#B26A00;--goldBg:#FFF3DC;--card:#FFFFFF;--bg:#F3F6F1;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px;-webkit-font-smoothing:antialiased;}
+a{color:var(--g700);}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px;}
+.top{position:sticky;top:0;z-index:20;background:rgba(18,59,22,.96);color:#fff;backdrop-filter:blur(8px);}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;}
+.brand{font-weight:700;font-size:16px;letter-spacing:.5px;}
+.top nav{display:flex;align-items:center;gap:16px;font-size:13px;}
+.top nav a{color:#FFD77A;text-decoration:none;font-weight:700;}
+.top nav a:hover{text-decoration:underline;}
+.top nav span{color:#CBE3CC;font-size:12.5px;}
+.hero{background:linear-gradient(160deg,#123B16 0%,#1B5E20 55%,#2E7D32 100%);color:#fff;padding:46px 0 52px;position:relative;overflow:hidden;}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),rgba(255,255,255,0) 70%);}
+.kicker{font-size:13px;color:#BFE0C2;letter-spacing:1px;margin-bottom:10px;}
+.hero h1{font-size:32px;line-height:1.28;margin:0 0 8px;font-weight:800;}
+.hero h1 em{font-style:normal;color:#FFD77A;}
+.hero p.sub{margin:0 0 18px;color:#D7EBD8;font-size:15px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none;}
+.chips li{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:#EAF6EA;font-size:12.5px;padding:4px 12px;border-radius:999px;}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#FFD77A;color:#1B3A1D;font-weight:800;font-size:18px;text-decoration:none;padding:15px 30px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.25);}
+.btn:hover{background:#FFE39A;}
+.btn small{display:block;font-weight:500;font-size:11.5px;color:#4B5E33;}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none;font-size:16px;}
+.btn.ghost:hover{background:rgba(255,255,255,.24);}
+.btn.ghost small{color:#D7EBD8;}
+.meta{margin-top:12px;font-size:12px;color:#B9D6BC;word-break:break-all;}
+section{padding:34px 0 6px;}
+h2{font-size:21px;margin:0 0 6px;color:var(--g900);}
+.lead{color:var(--sub);margin:0 0 18px;font-size:14px;}
+.grid{display:grid;gap:14px;}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;}
+.card h3{margin:0 0 6px;font-size:15.5px;color:var(--g900);}
+.card p{margin:0;color:var(--sub);font-size:13.3px;}
+.tag{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:999px;background:var(--g50);color:var(--g700);border:1px solid var(--line);margin-bottom:8px;}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px;}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top;}
+th{background:var(--g50);color:var(--g900);font-weight:700;white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+td code,li code,p code{background:#EEF3EC;border-radius:5px;padding:1px 6px;font-size:12.5px;color:#2B4A2E;word-break:break-all;}
+pre{background:#102E13;color:#DDF2DF;border-radius:12px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.6;margin:12px 0 0;}
+pre code{background:none;padding:0;color:inherit;font-size:inherit;}
+.steps{margin:0;padding-left:22px;color:var(--sub);font-size:14px;}
+.steps li{margin-bottom:6px;}
+.steps b{color:var(--g900);}
+.warn{display:flex;gap:12px;background:var(--goldBg);border:1px solid #F3DDB0;border-radius:14px;padding:14px 16px;font-size:13.5px;color:#6B4700;margin-top:8px;}
+.warn .ic{font-size:18px;line-height:1.4;}
+footer{margin-top:36px;padding:22px 0 30px;border-top:1px solid var(--line);color:#839187;font-size:12px;text-align:center;line-height:1.8;}
+@media(max-width:760px){.g2{grid-template-columns:1fr;}.hero h1{font-size:25px;}.top nav span{display:none;}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand">🍎 苹安卫士 · 完整代码集成包</div>
+    <nav>
+      <span>苹果树健康检测系统 v3.0.0</span>
+      <a href="https://testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/download-3.0.0.xhtml">APK 下载页</a>
+      <a href="https://testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/admin-3.0.0.xhtml" target="_blank" rel="noopener">Web 管理后台 →</a>
+    </nav>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">沈阳城市建设学院 · 苹果树健康检测系统 · FullStack 集成版</div>
+    <h1>苹安卫士 <em>v3.0.0</em> · 完整代码集成包</h1>
+    <p class="sub">一个压缩包 = Android 安装包 + FastAPI 后端源码 + ONNX 识别模型 + Web 管理后台 + MySQL 19 表脚本 + 项目设计说明书 PDF + 一键启动脚本，解压双击 <code>启动后端.bat</code> 即可在本机跑起整套系统。</p>
+    <ul class="chips">
+      <li>Zip 29.1 MB</li>
+      <li>Android APK 22.4 MB</li>
+      <li>onnxruntime CPU 推理</li>
+      <li>MySQL root / root</li>
+      <li>无需租赁服务器</li>
+    </ul>
+    <div class="btns">
+      <a class="btn" href="https://github.com/zmf-406/pingan-guard/releases/download/v3.0.0/PingAnGuard_v3.0.0_FullStack.zip" download="PingAnGuard_v3.0.0_FullStack.zip">
+        ⬇ 下载完整集成包（Zip）
+        <small>GitHub Release 永久地址 · PingAnGuard_v3.0.0_FullStack.zip · 29.1 MB</small>
+      </a>
+      <a class="btn ghost" href="https://aka.doubaocdn.com/s/h8ewMpFU2F">
+        ⚡ CDN 加速直链（备用）
+        <small>国内 CDN 下载 · 约 7 天有效</small>
+      </a>
+    </div>
+    <div class="meta">SHA-256：5FE424EEE746EBE93862CF142E196EC1E5F4CD282F1E75347CCFA44DDB12D5B2 · 文件大小：30,535,875 字节（29.1 MB）</div>
+    <div class="meta">Web 管理后台（在线）：<a href="https://testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/admin-3.0.0.xhtml" target="_blank" rel="noopener" style="color:#FFD77A;font-weight:700;">点击打开 →</a></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section>
+  <h2>包内清单</h2>
+  <p class="lead">以下目录在压缩包解压后位于 <code>PingAnGuard_v3.0.0/</code> 下，全部随包提供，无需再从别处下载模型或 SQL。</p>
+  <table>
+    <tr><th>路径</th><th>内容</th><th>说明</th></tr>
+    <tr><td><code>启动后端.bat</code></td><td>一键启动脚本</td><td>自动检查 Python 依赖 → 启动 MySQL 服务 → 建库建表 → 启动 FastAPI（8000）→ 打开本机后台</td></tr>
+    <tr><td><code>apk/PingAnGuard_v3.0.0_cloud.apk</code></td><td>Android 安装包（22.4 MB）</td><td>已签名，versionCode 4 / 3.0.0；果农 / 专家 / 管理员三端工作台，含端侧离线 ONNX 兜底</td></tr>
+    <tr><td><code>server/</code></td><td>FastAPI 后端源码</td><td><code>app/main.py</code>（全部 REST 接口）、<code>db.py</code>（19 张表建表+种子）、<code>model.py</code>、<code>risk.py</code>、<code>advice.py</code>、<code>llm.py</code>、<code>static/admin.html</code>、<code>requirements.txt</code>、<code>smoke_v3.py</code></td></tr>
+    <tr><td><code>experiments/model_prog.onnx</code></td><td>识别模型（6.1 MB）</td><td>MobileNetV3-Small 192×192 四类（黑星病 / 黑腐病 / 锈病 / 健康），ONNX Runtime 纯 CPU 推理</td></tr>
+    <tr><td><code>web/</code></td><td>Web 静态页</td><td><code>admin-3.0.0.xhtml</code>（在线 Web 管理后台单文件）、<code>download-3.0.0.xhtml</code>（APK 下载页）</td></tr>
+    <tr><td><code>database/pingan_guard_v3.sql</code></td><td>数据库脚本</td><td>MySQL 8.0，库名 <code>pingan_guard_v3</code>，19 张表结构 + 演示数据（后端首次启动也会自动建库建表）</td></tr>
+    <tr><td><code>docs/苹安卫士-苹果树健康检测APP-项目设计说明书.pdf</code></td><td>项目设计说明书</td><td>技术架构、前端 / 后端 / 数据库 / 算法四大架构，图文完整版</td></tr>
+    <tr><td><code>README_部署说明.md</code></td><td>部署文档</td><td>环境要求、启动步骤、在线入口、账号、配置项与验证清单</td></tr>
+    <tr><td><code>交付说明.md</code></td><td>交付说明</td><td>v3.0.0 功能清单、实测记录、已知边界</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>三步启动整套系统</h2>
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag">1 · 准备环境</span>
+      <h3>Python 3.10+ 与 MySQL 8.0</h3>
+      <p>MySQL 账号 <code>root</code> / 密码 <code>root</code>，默认端口 3306；Python 安装时勾选 Add to PATH。后端服务占用 8000 端口。</p>
+    </div>
+    <div class="card">
+      <span class="tag">2 · 一键启动</span>
+      <h3>双击 启动后端.bat</h3>
+      <p>脚本自动执行 <code>pip install -r server/requirements.txt</code>（缺失时）、建库建表并启动 uvicorn；启动后打开 <code>http://127.0.0.1:8000/admin</code>。</p>
+    </div>
+    <div class="card">
+      <span class="tag">3 · 装 APK 连接后端</span>
+      <h3>手机安装 apk 目录内的安装包</h3>
+      <p>模拟器填 <code>http://10.0.2.2:8000</code>；真机填电脑局域网 IP（如 <code>http://192.168.1.5:8000</code>），手机与电脑同一 Wi-Fi，防火墙放行 8000 端口。</p>
+    </div>
+    <div class="card">
+      <span class="tag">4 · 大模型（可选）</span>
+      <h3>APP 设置页填 DeepSeek API Key</h3>
+      <p>模型 <code>deepseek-flash</code>（DeepSeek-V4.1-Flash），Base URL <code>https://api.deepseek.com</code>；Key 只存手机本地，不内置在任何安装包中。</p>
+    </div>
+  </div>
+  <pre><code># 也可以手动启动（Windows PowerShell）
+cd PingAnGuard_v3.0.0\server
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+# 验证
+curl http://127.0.0.1:8000/api/v1/health</code></pre>
+</section>
+
+<section>
+  <h2>在线入口一览</h2>
+  <table>
+    <tr><th>入口</th><th>在线地址</th><th>说明</th></tr>
+    <tr><td><b>Web 管理后台</b></td><td><a href="https://testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/admin-3.0.0.xhtml" target="_blank" rel="noopener">testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/admin-3.0.0.xhtml</a></td><td>公网 HTTPS 页面，登录页后端地址默认 <code>http://127.0.0.1:8000</code>；Chrome 首次登录会弹「访问此设备上的其他应用和服务」，点 <b>允许</b> 后进入数据大屏</td></tr>
+    <tr><td><b>APK 下载页</b></td><td><a href="https://testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/download-3.0.0.xhtml" target="_blank" rel="noopener">testingcf.jsdelivr.net/gh/zmf-406/pingan-guard@main/download-3.0.0.xhtml</a></td><td>独立下载页（无豆包 AI 识别弹窗），页内已加入「进入 Web 管理后台」跳转入口</td></tr>
+    <tr><td><b>本机 Web 后台</b></td><td><code>http://127.0.0.1:8000/admin</code></td><td>后端启动后同源访问，无授权弹窗</td></tr>
+    <tr><td><b>接口文档</b></td><td><code>http://127.0.0.1:8000/docs</code></td><td>Swagger UI 在线调试全部 REST API</td></tr>
+  </table>
+  <p class="lead" style="margin-top:12px;">在线后台页面托管在公网 CDN，登录与数据读写请求发往你自己电脑上的 FastAPI 后端（不租服务器）；手机或其他电脑打开在线后台时，把登录页「后端地址」改成运行后端电脑的局域网 IP 即可。</p>
+</section>
+
+<section>
+  <h2>演示账号与说明</h2>
+  <table>
+    <tr><th>角色</th><th>手机号</th><th>密码</th><th>权限范围</th></tr>
+    <tr><td>管理员 / 合作社</td><td><code>13800000001</code></td><td><code>123456</code></td><td>园区总览·数据大屏、地块、设备、问诊复核、模型版本、样本池、开放 API、用户管理</td></tr>
+    <tr><td>专家</td><td><code>13800000002</code></td><td><code>123456</code></td><td>远程问诊、复核识别结果、发布防治方案、样本池打标入池</td></tr>
+    <tr><td>果农</td><td><code>13800000003</code></td><td><code>123456</code></td><td>地块管理、拍照识病、预警接收、防治建议、农事记录、生产溯源</td></tr>
+  </table>
+  <div class="warn"><div class="ic">⚠️</div><div>本集成包为自签名安装包与本地部署方案，仅用于教学 / 科研演示；识别结果与用药建议仅供参考，实际用药请遵循当地植保部门指导与农药标签。CDN 备用直链（aka.doubaocdn.com）约 7 天有效，长期下载请使用上方 GitHub Release 永久地址。</div></div>
+</section>
+
+<footer>
+  <div>沈阳城市建设学院 · 苹安卫士 v3.0.0 云端协同版 · 完整代码集成包下载页</div>
+  <div style="margin-top:4px;">FastAPI · MySQL 8.0（19 表） · ONNX Runtime（MobileNetV3-Small） · Android APK · Web 管理后台</div>
+</footer>
+
+</div>
+</body>
+</html>
