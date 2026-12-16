@@ -1,0 +1,24 @@
+name: release-310
+on:
+  push:
+    paths:
+      - '.github/workflows/release-310.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download APK from staging
+        run: |
+          curl -L --fail --retry 3 -o PingAnGuard_v3.1.0_offline.apk "https://aka.doubaocdn.com/s/1Pm0ep6r4K"
+          ls -l PingAnGuard_v3.1.0_offline.apk
+          sha256sum PingAnGuard_v3.1.0_offline.apk
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view v3.1.0 >/dev/null 2>&1 || gh release create v3.1.0 --title "v3.1.0 全离线集成版" --notes "苹安卫士 v3.1.0：APK 内置 19 表 SQLite 数据库、8 类苹果叶病 ONNX 模型与本地业务引擎，安装即用，无需服务器。"
+          gh release upload v3.1.0 PingAnGuard_v3.1.0_offline.apk --clobber
