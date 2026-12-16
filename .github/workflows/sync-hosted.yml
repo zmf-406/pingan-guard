@@ -23,7 +23,7 @@ jobs:
         run: |
           set -e
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
-          curl -L --fail --retry 3 -A "$UA" -o web-admin-app.txt "https://aka.doubaocdn.com/s/tyS3Zu38lw"
+          curl -L --fail --retry 3 -A "$UA" -o web-admin-app.txt "https://aka.doubaocdn.com/s/vQ339T2u7p"
           curl -L --fail --retry 3 -A "$UA" -o download-3.0.0.xhtml "https://aka.doubaocdn.com/s/ASIizSXy5G"
           cp download-3.0.0.xhtml app-download.xhtml
           curl -L --fail --retry 3 -A "$UA" -o download-full-3.0.0.xhtml "https://aka.doubaocdn.com/s/yBrZf8z15A"
